@@ -1,0 +1,29 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0)}
+#subtitle:before{background:var(--muted)}
+html[data-offline=ready] #subtitle:before{background:var(--save)}
+#webStatus{margin-top:10px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--sub);font-weight:500;font-size:.9rem;line-height:1.35}
+#webStatus button,footer button,#details .webLink{font-size:.9rem;min-height:40px;color:var(--inspector);font-weight:650;line-height:1.3}
+#webStatus button{flex-shrink:0}
+#details .webBox{margin:14px 0;padding:14px;background:var(--soft);border-radius:10px;font-size:.97rem}
+#details .webBox p,#details .webHow li{font-size:1rem;line-height:1.45}
+#details .webHow{padding:0 0 0 22px;margin:10px 0 14px}
+#details .webHow li+li{margin-top:8px}
+#details .webPrimary,#details #takeUpdate,#details .qrActions button{border-radius:8px;padding:12px 13px;font-weight:650;justify-content:center;width:100%;min-height:46px;line-height:1.3;margin-top:8px;font-size:1rem}
+#details .webPrimary,#details #takeUpdate{background:var(--accent);color:var(--paper)}
+#details .qrActions{display:flex;gap:8px}
+#details .qrActions button{color:var(--accent);background:var(--soft);font-size:.94rem}
+#details .installQR{display:block;margin:16px auto 12px;width:min(235px,90%);height:auto;border:1px solid var(--line);border-radius:10px}
+#details .publicURL{display:block;overflow-wrap:anywhere;text-align:center;font-size:.88rem;font-weight:550;user-select:all;-webkit-user-select:all}
+#details .cacheState{font-size:.91rem;margin:10px 0 2px;color:var(--sub);line-height:1.4}
+#details .cacheState.ok{color:var(--save)}
+#details [data-reload]{color:var(--inspector);font-weight:600;min-height:44px}
+#details .webBox .webLink{display:flex;text-align:left}
+#details .webBox .webPrimary{margin-bottom:0}
+#details #takeUpdate:disabled{opacity:.6}
+#details .localMark:before{display:none}
+#details [data-install].modalLink{padding:12px 14px;border-radius:8px;background:var(--soft);gap:10px;margin-top:10px;font-weight:650}
+footer{line-height:1.55}
+@media(max-width:900px){nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+@media(max-width:670px){#details{padding-left:16px;padding-right:16px}#details .webBox{padding:12px}.modalHeader{padding-left:16px}.amountEntry,input[type=search],.picker select{font-size:16px}#category,#who{font-size:.91rem}.info p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

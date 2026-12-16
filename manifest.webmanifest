@@ -1,0 +1,16 @@
+{
+  "name": "Справочник ДПС",
+  "short_name": "ДПС",
+  "description": "Неофициальная памятка. Поиск по статьям, знакам и разметке. Офлайн-книжка и избранное.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f2f3",
+  "theme_color": "#f1f2f3",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

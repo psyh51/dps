@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f1f2f3"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ДПС"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Справочник ДПС</title><link rel="stylesheet" href="style.css">
+<script src="boot.js"></script><link rel="stylesheet" href="offline.css"><link rel="stylesheet" href="graphite.css"><link rel="stylesheet" href="guide.css">
+<script defer src="data.js"></script><script defer src="pages.js"></script><script defer src="offline.js"></script><script defer src="baseline.js"></script><script defer src="updates.js"></script><script defer src="payment.js"></script><script defer src="symbols.js"></script><script defer src="markings.js"></script><script defer src="guide.js"></script><script defer src="procedure.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="web.css">
+<script defer src="qr.js"></script><script defer src="bulletin.js"></script><script defer src="web.js"></script></head>
+<body>
+<header><div class="wrap top">
+<button id="home" aria-label="Справочник ДПС, на главную"><img src="icon.svg" width="38" height="38" alt=""><b>Справочник ДПС</b></button>
+<nav id="tabs" aria-label="Разделы"></nav>
+<div class="tools"><button id="updates" class="square" title="Обновления" aria-label="Обновления"></button><button id="theme" class="square" title="Переключить тему" aria-label="Переключить тему"></button><button id="print" class="square" aria-label="Книжка и PDF" title="Книжка и PDF"></button><button id="help" class="square" aria-label="О справочнике" title="О справочнике"></button></div>
+</div></header>
+<main class="wrap">
+<div id="webStatus" role="status" hidden></div>
+<section class="searchPanel" aria-labelledby="pageTitle">
+<div class="sectionHeading">
+<h1 id="pageTitle">Штрафы ГИБДД</h1>
+<p id="subtitle">База <time datetime="2026-12-15">15.12.2026</time></p>
+</div>
+<label class="search"><span id="lens"></span><input aria-label="Поиск по статье, знаку, разметке или нарушению" id="query" type="search" placeholder="Статья или нарушение" autocomplete="off" autocapitalize="off" enterkeyhint="search" spellcheck="false"><button aria-label="Очистить поиск" id="clear" class="square" hidden type="button"></button><kbd>/</kbd></label>
+</section>
+<div class="layout">
+<aside id="side"><h2>Категории</h2><div id="cats"></div><button id="sources"></button></aside>
+<section class="results" aria-labelledby="resultsTitle">
+<div class="mobile"><label class="picker" id="catHolder"><span id="mobileIcon"></span><select id="category" aria-label="Категория"></select></label></div>
+<div class="sectionbar"><h2 id="resultsTitle">Все нарушения</h2><span id="total" aria-live="polite"></span>
+<label id="whoBox" class="picker filter"><span id="filterIcon"></span><select id="who" aria-label="Кто рассматривает дело">
+<option value="">Все полномочия</option><option value="И">Инспектор</option><option value="Р">Руководитель</option><option value="Р/С">Руководитель или суд</option><option value="С">Судья</option></select></label></div>
+<div id="procedureTopics" role="group" aria-label="Темы оформления" hidden></div>
+<div id="helper"></div>
+<div id="matchSymbols" hidden></div>
+<div id="list"></div>
+<footer>Памятка от 14.12.2026 · Для личного выявления<br>Независимый справочник. Проверь редакцию нормы на дату события.<br><button type="button" data-install="yes">Установка и QR-код</button></footer>
+</section></div></main>
+<dialog id="modal" aria-labelledby="modalHead"><div class="modalHeader"><h2 id="modalHead"></h2><button class="square" id="close" aria-label="Закрыть"></button></div><div id="details"></div></dialog>
+<input type="file" accept=".json,application/json" hidden id="feedFile"><div id="notice" role="status" hidden></div>
+</body></html>

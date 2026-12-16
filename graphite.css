@@ -1,0 +1,122 @@
+/* Справочник 1.2. Цветовой акцент на тексте, нейтральные панели. */
+html {
+ --bg:#f1f2f3; --paper:#fff; --ink:#22272d; --sub:#505861; --muted:#626b76;
+ --line:#d9dde1; --accent:#35485c; --soft:#edf0f2; --hover:#f8f9fa; --gold:#a7650d;
+ --mid:#944708; --high:#b22130; --save:#006e4b;
+ --inspector:#1b5b95; --manager:#7044a0; --court:#a22d61; --fade:none;
+}
+html[data-theme=dark] {
+ --bg:#131517; --paper:#202327; --ink:#f1f2f3; --sub:#c0c6ce; --muted:#a9b0ba;
+ --line:#383e44; --accent:#d1dce7; --soft:#30363d; --hover:#262a2e; --gold:#f3be6c;
+ --mid:#ffb568; --high:#ff919a; --save:#69dab5;
+ --inspector:#8cc9ff; --manager:#c8abff; --court:#ff9bcc;
+}
+#home img{filter:grayscale(.82) brightness(.8)}
+html[data-theme=dark] #home img{filter:grayscale(.82) brightness(1.16)}
+
+/* Heading and revision fit on one line on phones. Allow wrapping under font scaling. */
+.searchPanel{margin:18px 0 16px}
+.sectionHeading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#pageTitle{font-size:1.55rem;font-weight:700;line-height:1.25;letter-spacing:-.03em}
+#subtitle{color:var(--sub);font-size:.87rem;font-weight:500;line-height:1.6;white-space:nowrap;gap:0}
+#subtitle:before{margin-right:6px}
+#subtitle time{margin-left:4px;font-variant-numeric:tabular-nums}
+.searchPanel .search{margin-top:11px;border:1px solid var(--line);box-shadow:none}
+.searchPanel .search:focus-within{box-shadow:0 0 0 2px var(--line);border-color:var(--accent)}
+@media(max-width:670px){
+ .searchPanel{margin:13px 0 9px}
+ #pageTitle{font-size:1.29rem}
+ #subtitle{font-size:.8rem}
+ .searchPanel .search{margin-top:10px}
+}
+@media(max-width:355px){
+ #pageTitle{font-size:1.16rem}
+ #subtitle{font-size:.74rem}
+}
+@media(min-width:901px){
+ .searchPanel{display:flex;justify-content:space-between;align-items:center;margin:24px 0}
+ .sectionHeading{display:block}
+ #subtitle{margin-top:4px}
+ .searchPanel .search{width:63%;margin:0}
+}
+.search,.picker,.picker select,.square,.asideBtn,.duo,.artLink,.editionBox,.newsTabs button,#details #takeUpdate,#details .entry.focusRow{border-radius:6px}
+#list{border-radius:8px}
+dialog{border-radius:12px}
+#total{background:var(--line);border-radius:4px;color:var(--ink)}
+#details #takeUpdate{background:#394e64}
+#updates,#helper button{color:var(--accent)}
+#helper{flex-wrap:wrap;gap:4px 8px;line-height:1.28;margin:0 0 5px}
+#helper button{min-height:33px}
+.swatches{width:15px;height:11px;border-radius:1px;background:linear-gradient(to right,var(--ink) 0%,var(--ink) 28%,transparent 28%,transparent 36%,var(--mid) 36%,var(--mid) 64%,transparent 64%,transparent 72%,var(--high) 72%);margin-right:5px}
+.item .grade,#details .grade{letter-spacing:-.014em}
+.grade.standard,.colorKey .standard,.item .standard,#details .standard{color:var(--ink)}
+.grade.raised,.colorKey .raised,.item .raised,#details .raised{color:var(--mid)}
+.grade.severe,.colorKey .severe,.item .severe,#details .severe{color:var(--high)}
+.srGrade{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.role{font-weight:650}
+.role.inspector{color:var(--inspector)}
+.role.manager{color:var(--manager)}
+.role.court{color:var(--court)}
+.owner{font-size:.875rem;flex-wrap:wrap;line-height:1.4;min-height:24px}
+.owner:before{font-weight:400}
+.localFine{color:var(--ink)}
+#details .colorKey p{font-size:.94rem;color:var(--sub);margin:4px 0 13px}
+#details .colorKey h3{margin:19px 0 8px;border-top:1px solid var(--line);padding-top:14px}
+#details .colorKey h3:first-child{margin-top:0;border:0}
+.colorKey .grade,.colorKey .full,.colorKey .reduced{font-weight:700}
+.roleList{display:flex;flex-wrap:wrap}
+.roleList div{margin:0 16px 7px 0}
+.payment{width:100%;max-width:100%;min-width:0;font-size:.88rem;text-align:right;font-variant-numeric:tabular-nums}
+.reduced{color:var(--save)}
+.full,#details .full{color:var(--mid)}
+.payment summary{cursor:pointer;list-style-type:none;line-height:1.35;display:flex;position:relative;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-height:31px;padding:4px 17px 4px 0;font-weight:550}
+.payment summary::-webkit-details-marker{display:none}
+.payment summary::marker{content:''}
+.payment summary:after{content:'';position:absolute;right:3px;top:calc(50% - 5px);height:6px;width:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.payment[open] summary:after{transform:rotate(225deg);top:calc(50% - 1px)}
+.payment strong{font-size:.98rem;line-height:1.4;font-weight:700}
+.payInfo{background:var(--soft);border-radius:6px;font-size:.9rem;line-height:1.5;color:var(--ink);padding:11px;text-align:left;overflow-wrap:break-word}
+.payInfo p,#details .payInfo p{font-size:inherit;color:var(--sub);margin:7px 0;line-height:inherit}
+.payInfo .paySource{display:inline-flex;align-items:center;color:var(--accent);font-weight:650;margin-top:3px;min-height:34px}
+.paySource svg{margin-left:5px;flex-shrink:0}
+.amountEntry{display:block;width:100%;border:1px solid var(--line);color:var(--ink);background:var(--paper);height:43px;border-radius:5px;padding:8px;margin:6px 0;font-size:1rem}
+.payInfo output{color:var(--save);font-weight:700;display:block;margin-bottom:10px;font-size:1rem}
+.payInfo output.amountError{color:var(--high);font-size:.9rem}
+.payAside{font-size:.94rem;font-weight:600;line-height:1.5;margin:6px 0 12px}
+.payAside span{display:block;font-weight:400}
+#details .payment,.payAside{text-align:left}
+#details .payment summary{justify-content:flex-start;min-height:36px;width:fit-content;max-width:100%}
+#details .payment summary>span{margin-right:10px}
+@media(min-width:671px){
+ .money{flex-shrink:0}
+ .money .payment strong{width:100%;font-size:.91rem}
+ .item .money .payment summary{padding-right:14px}
+ .item .money .payInfo{font-size:.84rem;padding:8px}
+ .item .money .payInfo a{display:block}
+}
+@media(max-width:670px){
+
+
+ .sectionbar h2{margin-top:14px}
+ #total{margin-top:14px}
+ .item:not(.proc){grid-row-gap:4px;padding-top:12px;padding-bottom:12px}
+ .item:not(.proc) .money .payment{grid-column:1/4;grid-row:4;text-align:left;justify-self:start}
+ .item:not(.proc) .money .payment+.owner{grid-row:5}
+ .payment summary{justify-content:flex-start;min-height:33px;width:fit-content;max-width:100%}
+ .payment summary>span{margin-right:10px}
+ .item .owner{font-size:.85rem;gap:0}
+ .item .owner>span{margin-left:4px}
+ .item .owner:before{content:'Рассмотрение · ';}
+ .item .info h3{line-height:1.32}
+ dialog{border-radius:12px 12px 0 0}
+}
+@media(max-width:370px){
+ #helper{font-size:.75rem;gap:0 3px}
+ #helper [data-notes] svg{display:none}
+ #helper .swatches{display:none}
+
+ .item .owner{font-size:.815rem}
+ .payment{font-size:.84rem}
+ .payment strong{font-size:.92rem}
+ .payment summary>span{margin-right:7px}
+}

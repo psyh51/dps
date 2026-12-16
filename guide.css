@@ -1,0 +1,152 @@
+/* Visual index and procedures. All drawings render in the local WebView. */
+.guide-powers{--tone:#24598e;--tint:#e7f0fb}
+.guide-casework{--tone:#664389;--tint:#f0eafa}
+.guide-measures{--tone:#9e3437;--tint:#fcebea}
+.guide-dates{--tone:#895008;--tint:#fdf0d8}
+html[data-theme=dark] .guide-powers{--tone:#95caff;--tint:#23394d}
+html[data-theme=dark] .guide-casework{--tone:#d2b2ff;--tint:#3b2d50}
+html[data-theme=dark] .guide-measures{--tone:#ffaba6;--tint:#49292b}
+html[data-theme=dark] .guide-dates{--tone:#ffcf80;--tint:#46351d}
+#procedureTopics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:8px;margin:2px 0 7px}
+#procedureTopics button{padding:9px 10px;display:flex;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:7px;min-height:47px;font-weight:650;font-size:.95rem;line-height:1.15;color:var(--tone)}
+#procedureTopics svg{margin-right:8px;flex-shrink:0}
+#procedureTopics small{font-weight:600;background:var(--tint);padding:3px 6px;border-radius:4px;margin-left:auto}
+#procedureTopics [aria-pressed=true]{border-color:var(--tone);background:var(--tint);box-shadow:inset 0 0 0 .4px var(--tone)}
+#procedureTopics [aria-pressed=true] small{background:var(--tone);color:var(--paper)}
+#procedureTopics button:active,.exampleSign:active,.topicGrid button:active,.topicPicture:active,.guideTabs button:active{opacity:.68}
+#helper .procedureCount{font-size:.92rem;font-weight:650;color:var(--ink)}
+#helper [data-indexpage] svg{margin-right:5px;width:16px;height:16px;flex-shrink:0}
+#helper [data-proctopic] svg{margin-left:5px}
+#list .procedureCard{padding:15px 19px 16px}
+.procedureCard .prhead{display:flex;justify-content:flex-start;align-items:center;gap:0;min-height:40px;margin-bottom:8px}
+.procedureCard .prhead h3,#details .procedureCard .prhead h3{margin:0;color:var(--tone);font-weight:700;line-height:1.28;font-size:1.08rem;flex:1}
+.procedureCard .prhead .star{margin-left:5px;margin-right:-5px}
+.procedureIcon{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:8px;color:var(--tone);background:var(--tint);margin-right:10px}
+.procedureCard .procedureBody p,#details .procedureBody p{margin:0;padding:0;color:var(--sub);line-height:1.45;font-size:.985rem}
+.procedureCard .procedureBody p+p,#details .procedureBody p+p{margin-top:7px}
+.procedureBody strong{font-weight:670;color:var(--ink)}
+.guide-dates strong{color:var(--tone)}
+.procedureBody .urgent{color:var(--high)}
+.procedureBody .saving{color:var(--save)}
+.procedureCard .action{margin:12px 0 0;gap:6px;justify-content:flex-start}
+.authorityList>div{display:flex;align-items:baseline;color:var(--sub);font-size:.96rem;line-height:1.4;margin-bottom:7px}
+.authorityList .roleKey{width:37px;flex:none;text-align:center;border-radius:5px;padding:3px 0;font-weight:700;font-size:.84rem;margin-right:10px}
+.roleKey.inspector{color:var(--inspector);background:var(--tint)}
+.roleKey.manager{color:var(--manager);background:#74469f15}
+.roleKey.court{color:var(--court);background:#cc337514}
+.roleKey.choice{color:var(--ink);background:var(--soft)}
+.authorityList .authorityNote,#details .authorityList .authorityNote{display:flex;align-items:center;font-size:.94rem;color:var(--ink);font-weight:650;margin:10px 0 0}
+.authorityNote svg{margin:0 20px 0 11px;color:var(--court);flex:none}
+.illustratedTitle{display:flex;align-items:center;margin:2px 0 3px;min-width:0}
+.item .illustratedTitle h3{margin:0;flex:1;min-width:0;overflow-wrap:break-word}
+.examplePair,.topicPicture{flex:none;margin-right:9px;display:inline-flex;align-items:center}
+.exampleSign,.topicPicture{border-radius:7px;align-items:center;justify-content:center;flex-shrink:0}
+.examplePair .exampleSign,.topicPicture{width:39px;height:40px}
+.exampleSign .roadDrawing{width:36px;height:36px;flex:none}
+.topicPicture{background:var(--soft);color:var(--accent)}
+.roadDrawing{display:block;flex-shrink:0}
+#details .guideTabs{display:flex;padding:3px;border-radius:8px;background:var(--soft);margin-top:12px}
+.guideTabs button{flex:1;justify-content:center;align-items:center;min-height:40px;font-size:.94rem;font-weight:600;color:var(--sub);border-radius:6px}
+.guideTabs [aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0001}
+#details .guideHint{font-size:.91rem;line-height:1.42;margin:12px 0;color:var(--sub)}
+#details .signSection{font-size:1rem;margin:16px 0 9px;color:var(--ink);font-weight:650}
+.signGrid,.topicGrid,.measureSigns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:7px}
+.signGrid button,.measureSigns button,.topicGrid button{flex-direction:column;justify-content:center;align-items:center;padding:5px 2px;background:var(--paper);border:1px solid var(--line);border-radius:7px;font-size:.85rem;font-weight:600;color:var(--ink);line-height:1.25}
+.signGrid .roadDrawing{width:44px;height:44px;margin-bottom:4px}
+.topicGrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.topicGrid button{padding:9px 4px;overflow-wrap:anywhere;word-break:break-word;font-size:.84rem}
+.topicGrid svg{margin-bottom:6px;color:var(--accent)}
+.measureSigns{margin-top:10px;max-width:380px}
+.measureSigns button{font-size:.76rem}
+.measureSigns .roadDrawing{height:33px;width:33px;margin-bottom:3px}
+#details .signOverview{text-align:center;padding:14px 0 2px}
+.signOverview .roadDrawing{width:110px;height:110px;margin:0 auto}
+#details .signOverview h3{font-size:1.15rem;line-height:1.25;margin:10px auto 0}
+#details .signOverview .guideHint{margin:10px 0 0}
+#details .backToSigns{display:flex;color:var(--accent);font-weight:600;min-height:38px;align-items:center;margin-top:-10px}
+.openRelated{display:flex;align-items:center;padding:12px 0;width:100%;border-top:1px solid var(--line);text-align:left;line-height:1.35;font-size:.93rem}
+.openRelated span{color:var(--accent);background:var(--soft);font-size:.8rem;border-radius:5px;padding:6px;font-weight:650;margin-right:9px;flex:none;max-width:40%}
+.openRelated svg{flex:none;margin-left:auto;color:var(--sub)}
+.item.jumpFlash{box-shadow:inset 3px 0 var(--accent);background:var(--soft)}
+@media(max-width:820px){
+ #procedureTopics{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:7px}
+ #procedureTopics button{font-size:.9rem;min-height:45px;padding:8px 10px}
+ #list .procedureCard{padding:12px 14px 15px}
+}
+@media(max-width:435px){
+ .signGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #procedureTopics button{font-size:.87rem}
+}
+@media(max-width:370px){
+ #procedureTopics button{font-size:.8rem;padding:8px 6px}
+ #procedureTopics svg{width:17px;margin-right:5px}
+ #procedureTopics small{padding:3px 4px}
+ #helper [data-indexpage] svg{width:14px;height:14px;margin-right:3px}
+ .examplePair .exampleSign,.topicPicture{width:35px;height:38px}
+ .examplePair .roadDrawing{width:33px;height:33px}
+ .topicGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .procedureCard .prhead h3{font-size:1rem}
+ .measureSigns{grid-gap:3px}
+ .measureSigns button{font-size:.72rem}
+}
+
+.localExamples{margin:11px 0 2px}
+.localExamples>span{display:block;color:var(--sub);font-size:.84rem;font-weight:600}
+.localExamples .measureSigns{margin-top:5px}
+@media(max-width:355px){.localExamples .measureSigns{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#details .signOverview .roadDrawing{margin-top:3px}
+#helper [data-indexpage]{min-height:36px}
+
+/* Keep the three visual entry points within reach on small screens. */
+#helper [data-indexpage],#helper [data-notes],#helper [data-clearbrowse],#helper .legendBtn{gap:0;min-height:40px;justify-content:center}
+#helper [data-notes] svg,#helper [data-clearbrowse] svg{margin-right:4px}
+#helper [data-indexpage] svg{width:18px;height:18px;margin-right:4px}
+#helper [data-indexpage]{font-weight:640}
+#helper [data-notes]{min-width:30px}
+.measureSigns,.signGrid,.topicGrid,.markGrid{gap:7px}
+.measureSigns button,.signGrid button,.topicGrid button{gap:0}
+.examplePair .exampleSign,.topicPicture{width:43px;height:44px}
+.examplePair .roadDrawing{width:38px;height:38px}
+.examplePair .exampleSign+.exampleSign{margin-left:1px}
+.procedureBody .measureSigns{margin:8px 0 12px}
+#details .guideTabs{position:relative}
+.guideTabs button{min-height:43px}
+.signGrid button{padding:8px 2px}
+.signGrid .roadDrawing{width:46px;height:46px}
+.markGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:8px}
+.markGrid button,#matchSymbols button{display:flex;gap:0;align-items:center;justify-content:flex-start;background:var(--paper);padding:9px;border-radius:8px;border:1px solid var(--line);font-size:.85rem;line-height:1.2;font-weight:600;text-align:left;min-height:67px}
+.markGrid svg,#matchSymbols .roadDrawing{width:43px;height:43px;flex:none;margin-right:9px}
+.markGrid button span,#matchSymbols span{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.markGrid button small,#matchSymbols small{display:block;color:var(--sub);font-size:.8rem;font-weight:550;margin-bottom:3px}
+#matchSymbols{grid-column:1/3;min-width:0;margin:0 0 10px}
+#matchSymbols button{width:100%;font-size:.96rem;line-height:1.24;border-left:3px solid var(--accent)}
+#matchSymbols button+button{margin-top:5px}
+#matchSymbols button svg:last-child{margin-left:auto;flex:none;color:var(--accent)}
+#matchSymbols button:active,.markGrid button:active,.openRelated:active{background:var(--soft)}
+.markGrid svg{width:39px;height:39px;margin-right:7px}
+@media(max-width:530px){
+ #helper [data-notes] span{display:none}
+ #helper [data-notes] svg{display:block;margin:0}
+ #helper [data-indexpage] svg{width:16px;height:16px}
+ .markGrid button{font-size:.8rem;padding:7px 5px}
+}
+@media(max-width:380px){
+ .markGrid{grid-gap:6px}
+ .markGrid button{padding:6px 3px;font-size:.77rem}
+ .markGrid svg{width:34px;height:34px;margin-right:5px}
+ #helper [data-indexpage] svg{width:14px;height:14px;margin-right:3px}
+ .examplePair .exampleSign,.topicPicture{width:38px;height:42px}
+ .examplePair .roadDrawing{width:35px;height:35px}
+ .measureSigns{grid-gap:3px}
+ #helper{gap:0 4px}
+ #helper [data-notes]{min-width:24px}
+ #helper [data-notes] svg{width:16px}
+}
+@media(max-width:350px){
+ .markGrid button{flex-direction:column;text-align:center;padding:7px 4px}
+ .markGrid svg{width:40px;height:40px;margin:0 0 5px}
+ #helper [data-indexpage=topics] svg{display:none}
+ #helper [data-clearbrowse] svg{display:none}
+ .guideTabs button{font-size:.85rem}
+ .measureSigns button{padding:4px 0;font-size:.68rem}
+}

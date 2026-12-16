@@ -101,7 +101,7 @@ function format(s){
  return esc(s.replace('Пред.','Предупреждение').replace(/^ЛП/,'Лишение').replace(/ЛП/g,'лишение').replace(/ОР/g,'обяз. работы')
  .replace(/^(\d[\d –]*\d|\d)(?= или | \+ |$)/,'$1 ₽').replace(/(или \d+(?: \d{3})?)(?=\*?$)/,'$1 ₽').replace(/(\d) (\d{3})/g,'$1 $2').replace(/ ₽/g,' ₽'))
 }
-const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/(\d),(?=\d)/g,'$1.').replace(/(^|\s)(12\.(?:8|26)|264\.1)\.(\d)(?=\s|$)/g,'$1$2 ч. $3').replace(/(?:товтор|повтор)[а-я]*/g,'повтор').replace(/(?:бух(?:о[йе]|ие|ая|им|их|ую)|пьян(?:ый|ые|ая|ого|ых|ым|ка|ку|ке)?|нетрезв[а-я]*|опьянен[а-я]*)/g,(m,i,s)=>i&&/[а-я]/.test(s[i-1])?m:'опьянен').replace(/[«»,;:()\-–/]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/(\d),(?=\d)/g,'$1.').replace(/(^|\s)(12\.(?:8|15|26)|264\.1)\.(\d)(?=\s|$)/g,'$1$2 ч. $3').replace(/(?:товтор|повтор)[а-я]*/g,'повтор').replace(/(?:бух(?:о[йе]|ие|ая|им|их|ую)|пьян(?:ый|ые|ая|ого|ых|ым|ка|ку|ке)?|нетрезв[а-я]*|опьянен[а-я]*)/g,(m,i,s)=>i&&/[а-я]/.test(s[i-1])?m:'опьянен').replace(/[«»,;:()\-–/]/g,' ').replace(/\s+/g,' ').trim();
 const norms={'ремни':'рем','ремень':'рем','тонир':'тонир','тонировка':'тонир','страховка':'страхов','парковка':'парков','лишение':'лишен','права':'прав','дети':'дет','ребенок':'ребен','пешеход':'пешеход','остановка':'останов','алкоголь':'алкогол','скорость':'скорост','повторно':'повтор','встречка':'встреч','шлем':'шлем','освидетельствование':'освидетельств','отказ':'отказ','задержание':'задержан','обгон':'обгон','пьянка':'опьянен','протокол':'протокол','отстранение':'отстранен'};
 function matches(r,q){
  if(!q)return true;
@@ -123,7 +123,7 @@ function matches(r,q){
   }
   return keylist.includes(art[1])&&(!art[2]||r.p===art[2])
  }
- const words=norm([r.t,r.d,r.x,r.s||'',signTerms(r),(r.costs&&r.costs.join(' '))||'',...keylist].join(' '));
+ const words=norm([r.t,r.d,r.x,caseTerms(r),r.s||'',signTerms(r),(r.costs&&r.costs.join(' '))||'',...keylist].join(' '));
  return clean.split(' ').every(t=>words.includes(norms[t]||t)||words.replace(/ /g,'').includes(t));
 }
 function fine(r){
@@ -136,7 +136,7 @@ function fine(r){
  if(!r.replaced&&r.id==='1-2')desc+=' Само непредъявление действующего е-ОСАГО под эту часть не подпадает.';
  if(cameraFine(r))desc+=(desc?' ':'')+cameraFine(r);
  const badge=r.s.includes('*')?'<span>Штраф, только если арест неприменим.</span>':'';
- return '<article class="item"><div class="norm">'+link(r.a,ref)+'</div><div class="info">'+illustratedTitle(r)+(desc?'<p>'+esc(desc)+'</p>':'')+(badge?'<p>'+badge+'</p>':'')+newNote(r)+(isDui(r)?repeatButton():'')+'</div><div class="money"><span class="cost '+(value.length>17?'long':'')+'">'+value+'</span>'+payLine(r)+'<button class="owner" data-owner="'+r.o+'">'+ownerText(r.o)+'</button></div>'+star(r)+'</article>'
+ return '<article class="item"><div class="norm">'+link(r.a,ref)+'</div><div class="info">'+illustratedTitle(r)+(desc?'<p>'+esc(desc)+'</p>':'')+(badge?'<p>'+badge+'</p>':'')+newNote(r)+(isDui(r)?repeatButton():'')+caseTools(r)+'</div><div class="money"><span class="cost '+(value.length>17?'long':'')+'">'+value+'</span>'+payLine(r)+'<button class="owner" data-owner="'+r.o+'">'+ownerText(r.o)+'</button></div>'+star(r)+'</article>'
 }
 function procedure(r){if(sectionFor(r))return procedureCard(r,false);if(r.costs)return duiCard(r);return '<article class="item proc"><div class="prhead">'+heading(r,'h3')+(r.external?'':star(r))+'</div><div class="action">'+r.keys.map(k=>link(k)).join('')+'</div><p>'+esc(r.d)+'</p>'+newNote(r)+(r===deadlines&&tab!==3?repeatButton():'')+'</article>'}
 function render(){

@@ -1,0 +1,53 @@
+html{--caseBlue:#1554a2;--caseTint:#eaf2fe;--caseFill:#1954a3}
+html[data-theme=dark]{--caseBlue:#98c9ff;--caseTint:#22374f;--caseFill:#235aa1}
+.caseTools{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:8px}
+.caseTools button,.caseDiff button{font-size:.875rem;gap:5px;font-weight:600;min-height:38px;padding:5px 10px;background:var(--caseTint);color:var(--caseBlue);border-radius:8px}
+.caseTools button:active,.caseDiff button:active{opacity:.68}
+#casePanel{font-size:1rem;line-height:1.39;overflow-wrap:anywhere;padding-top:10px}
+#details #casePanel p{font-size:.945rem;line-height:1.4;margin:5px 0}
+#details #casePanel h3{font-size:1.06rem;margin:16px 0 7px;letter-spacing:-.02em}
+#details #casePanel .caseSmall,.caseSubject p{font-size:.835rem;color:var(--muted)}
+.caseSubject{padding-top:2px}.caseSubject b{display:block;font-size:1.12rem;line-height:1.3}
+.casePicks,.caseSwitch{display:flex;gap:3px;margin:0 0 13px;border-radius:11px;padding:4px;background:var(--soft)}
+.casePicks button,.caseSwitch button{flex:1;font-size:.95rem;min-height:41px;border-radius:8px;font-weight:600;color:var(--sub)}
+.casePicks button[aria-pressed=true]{color:var(--caseBlue);background:var(--paper);box-shadow:0 1px 5px #14233720}
+.caseSwitch{background:transparent;padding:0;gap:8px}
+.caseSwitch button{border:1px solid var(--line);font-size:.93rem}
+.caseSwitch button[aria-pressed=true],.caseNext{color:#fff;background:var(--caseFill);border-color:transparent}
+.caseMap{display:block;width:100%;height:auto;border-radius:12px}
+.caseLegend{font-size:.81rem;margin:10px 0 12px;color:var(--sub);display:flex;gap:4px 13px;flex-wrap:wrap}
+.caseLegend span:before{display:inline-block;content:'';width:11px;height:11px;background:#1568de;margin-right:6px;border-radius:3px}
+.caseLegend span+span:before{background:#e08210}
+.caseNext{margin-top:16px;width:100%;justify-content:space-between;font-size:1rem;border-radius:11px;font-weight:630;min-height:47px;padding:8px 14px}
+.caseDiff{border:1px solid var(--line);margin:11px 0;padding:13px;border-radius:13px}
+.caseDiff.selected{border-color:var(--caseBlue)}
+.caseDiff strong{display:block;margin:10px 0}.caseDiff button{width:100%;min-height:42px}
+.caseTip{background:var(--soft);border-radius:11px;padding:12px 14px;margin-top:12px;font-size:.95rem}
+#details .caseTip p:last-child{margin-bottom:0}
+.caseQuestion{margin:11px 0 8px;color:var(--ink);font-weight:550;font-size:.94rem}
+.caseRefer{font-size:.88rem;min-height:40px;margin-top:-9px;color:var(--caseBlue);width:100%;border-radius:8px}
+.caseRefer[aria-pressed=true]{font-weight:650;background:var(--caseTint)}
+.docItem{display:flex;gap:10px;border-top:1px solid var(--line);padding:13px 0 6px}
+.docIcon{background:var(--caseTint);border-radius:9px;color:var(--caseBlue);flex:0 0 34px;height:34px;display:grid;place-items:center}
+#details .docURL{color:var(--caseBlue);font-size:.9rem;min-height:37px;gap:4px}
+.docSources{display:flex;gap:4px 14px;flex-wrap:wrap;margin:8px 0}
+.docMore{border-block:1px solid var(--line);margin:13px 0;background:transparent}
+.docMore+.docMore{border-top:0;margin-top:-13px}
+.docMore summary{cursor:pointer;padding:13px 0;font-weight:600;color:var(--caseBlue);font-size:.96rem}
+.caseProgress{display:flex;align-items:center;justify-content:space-between;font-size:.91rem}
+.caseProgress button{min-height:42px;color:var(--caseBlue)}
+.caseBar{height:5px;border-radius:4px;background:var(--line);margin-bottom:6px;overflow:hidden}
+.caseBar i{display:block;height:100%;background:var(--save)}
+.caseCheck{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:.96rem;cursor:pointer}
+.caseCheck input{accent-color:var(--save);flex:0 0 22px;width:22px;height:22px;margin:0}
+@media(max-width:670px){
+ .caseTools button{min-height:41px;padding:4px 9px}
+ dialog:has(#casePanel){max-height:91dvh;width:min(100%,530px);padding-bottom:env(safe-area-inset-bottom)}
+ dialog:has(#casePanel) .modalHeader h2{font-size:1.04rem}
+ #details:has(#casePanel){padding:4px 16px 19px}
+}
+@media(max-width:389px){
+ .caseTools button{font-size:.81rem;padding:4px 7px;gap:4px}
+ .caseTools button:not(:last-child) svg{display:none}
+ .casePicks button{font-size:.87rem}
+}

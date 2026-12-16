@@ -50,9 +50,13 @@ signsFor('0-7 5-3','5.19.1 5.19.2');
 signsFor('3-1 3-2 3-3 3-4 3-5 3-6','3.24');
 signsFor('3-9','6.16');
 signsFor('0-8','3.10');
-signsFor('0-9','3.9');
+signsFor('0-9','3.9 4.5.2 4.5.4 4.5.5');
+signsFor('3-11','1.35');
+signsFor('5-11','5.16 5.17');
+signsFor('2-14','3.26');
+signsFor('4-9','4.2.1 4.2.2 4.2.3');
 signsFor('3-12','2.4 2.1');
-signsFor('3-14 3-15 3-16','1.1 1.2');
+signsFor('3-14 3-15 3-16','1.1 1.2 1.3.1 1.3.2 2.5');
 signsFor('4-5','5.1');
 signsFor('4-8','4.5.1 4.4.1');
 signsFor('4-10 4-11','3.20 3.22 3.1');
@@ -63,7 +67,7 @@ signsFor('5-2','8.17 6.4');
 signsFor('5-4','5.16 5.17 5.18');
 signsFor('5-7','3.27 3.28 3.29 3.30 8.24');
 signsFor('5-9','5.21');
-signsFor('5-10','5.14.1');
+signsFor('5-10','5.14.1 5.11.1');
 signsFor('p5','8.24 3.27 3.28 3.29 3.30');
 function guideIcon(type,size){
  if(type==='signal')return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 32 40"><rect x="6" y="1" width="20" height="38" rx="6" fill="#222832" stroke="#828991"/><circle cx="16" cy="9" r="5" fill="#ff514c"/><circle cx="16" cy="20" r="4" fill="#8f7541"/><circle cx="16" cy="31" r="4" fill="#307565"/></svg>';
@@ -72,23 +76,23 @@ function guideIcon(type,size){
 }
 function guideTopic(r){return guideTopics.find(t=>t.ids.indexOf(r.id)!==-1)}
 function cardSigns(r){return (!r.replaced&&signsByCard[r.id])||[]}
-const roadObjects=Object.assign({},trafficSigns,markings);
+const roadObjects=Object.assign({},trafficSigns,markings,gostSigns);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function cardMarks(r){return (!r.replaced&&marksByCard[r.id])||[]}
 function picturesFor(r){return cardSigns(r).concat(cardMarks(r))}
-function symbolName(n){return (roadObjects[n].mark?'Разметка ':n.indexOf('8.')===0?'Табличка ':'Знак ')+roadObjects[n].code}
+function symbolName(n){return (roadObjects[n].gost?'ГОСТ · ':roadObjects[n].mark?'Разметка ':n.indexOf('8.')===0?'Табличка ':'Знак ')+roadObjects[n].code}
 function visualNumbers(q){
- const m=q.match(/^(?:(?:дорожн(?:ый|ая)\s+)?(разметка|знак|табличка)\s*)?№?\s*(\d+\.\d+(?:\.\d+)?)$/);
+ const m=q.match(/^(?:(?:дорожн(?:ый|ая)\s+)?(разметка|знак|табличка|гост ·|гост)\s*)?№?\s*(\d+\.\d+(?:\.\d+){0,2})$/);
  if(!m)return [];
  const out=[];
- if(m[1]!=='разметка'&&own(trafficSigns,m[2])&&(m[1]!=='табличка'||m[2].indexOf('8.')===0))out.push(m[2]);
+ if(m[1]!=='разметка'&&(own(trafficSigns,m[2])||own(gostSigns,m[2]))&&(m[1]!=='табличка'||m[2].indexOf('8.')===0))out.push(m[2]);
  if((!m[1]||m[1]==='разметка')&&own(markings,'m'+m[2]))out.push('m'+m[2]);
  return out;
 }
 function signMatch(r,q){
  const keys=visualNumbers(q);
- if(keys.length)return keys.some(n=>picturesFor(r).includes(n));
- if(/^(?:дорожн(?:ый|ая)\s+)?(?:разметка|знак|табличка)\s*№?\s*\d+\.\d+(?:\.\d+)?$/.test(q))return false;
+ if(keys.length&&!(q==='4.6'&&r===deadlines))return keys.some(n=>picturesFor(r).includes(n));
+ if(/^(?:дорожн(?:ый|ая)\s+)?(?:разметка|знак|табличка|гост ·|гост)\s*№?\s*\d+\.\d+(?:\.\d+){0,2}$/.test(q))return false;
  return null;
 }
 function signTerms(r){
@@ -101,19 +105,11 @@ function signButton(n,extra){
  const s=roadObjects[n];
  return '<button class="exampleSign" data-road="'+n+'" aria-label="'+symbolName(n)+' · '+esc(s.title)+'" title="'+symbolName(n)+' · '+esc(s.title)+'">'+signImage(n)+(extra?'<span>'+s.code+'</span>':'')+'</button>';
 }
-function matchedPictures(q){
- const box=$('#matchSymbols'),keys=visualNumbers(q);
- box.hidden=keys.length===0;
- box.innerHTML=keys.map(n=>{
-  const s=roadObjects[n],action=keys.length===1?'data-road':'data-choose-symbol';
-  return '<button '+action+'="'+n+'">'+signImage(n)+'<span><small>'+symbolName(n)+'</small>'+esc(s.title)+'</span>'+guideIcon('next',17)+'</button>';
- }).join('');
-}
 function namedPicture(q,keys){
  if(!q)return '';
  const numbers=visualNumbers(q);
  if(numbers.length)return keys.find(n=>numbers.includes(n))||'';
- const wanted=q.replace(/^(?:дорожн(?:ый|ая)\s+)?(?:разметка|знак|табличка)\s+/,'');
+ const wanted=q.replace(/^(?:дорожн(?:ый|ая)\s+)?(?:разметка|знак|табличка|гост ·|гост)\s+/,'');
  return keys.find(n=>{
   const o=roadObjects[n];
   return norm(o.title)===wanted||norm(o.short||'')===wanted||(' '+norm(o.tags)+' ').includes(' '+wanted+' ');
@@ -135,59 +131,209 @@ function illustratedTitle(r,chosen){
  return '<div class="illustratedTitle">'+picture+heading(r,'h3')+'</div>';
 }
 let browseTopic='';
-function guideIndex(mode){
- const tabs=[['signs','Знаки'],['markings','Разметка'],['topics','Темы']];
- let h='<div class="guideTabs">'+tabs.map(t=>'<button data-indexpage="'+t[0]+'" aria-pressed="'+(mode===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
+const atlasState={mode:'signs',term:'',group:'',list:false};
+let atlasTrail=[],localContext=null;
+const atlasModes={signs:'Знаки',markings:'Разметка',rules:'ПДД',topics:'Темы'};
+const gostLink='https://protect.gost.ru/gost/details/39b75217-29bd-492b-94f4-c0dccb72b299';
+const atlasKinds={signs:{...trafficSigns,...gostSigns},markings:markings,rules:pddChapters};
+const roadNo=s=>s.replace(/(\d)\((\d+)\)/g,'$1.$2').toLowerCase().replace(/ё/g,'е').replace(/,(?=\d)/g,'.').replace(/\s*\.\s*/g,'.').replace(/^(?:дорожн\S*\s+)?(?:гост(?: ·)?|знак(?:и)?|разметка|табличка|пдд(?: рф)?|пункт|п\.|раздел)\s*/,'').replace(/^(?:пункт|п\.)\s*/,'').replace(/^№\s*/,'').trim();
+const former={'8.23':'6.22','5.33.1':'5.39','5.34.1':'5.40'};
+function atlasFits(s,q){
+ const hay=norm(s.replace(/[–—-]/g,' '));
+ return norm(q).split(' ').every(w=>!w||w==='и'||hay.includes(w)||w.length>=6&&hay.includes(w.replace(/(?:ому|ого|ыми|ами|ая|ые|ой|ий|ое|ую|ов|ия|ам|ом|ых|ев|ы|а|у|е)$/,'')));
+}
+function atlasFind(mode,text,group=''){
+ const query=roadNo(text),obj=atlasKinds[mode],keys=Object.keys(obj).filter(k=>!group||(group==='std'?obj[k].gost:!obj[k].gost&&obj[k].code.startsWith(group+'.')));
+ if(!query)return keys.filter(k=>mode!=='signs'||group==='std'||!obj[k].gost);
+ if(mode==='rules'){
+  return keys.filter(k=>query===k||Object.keys(pddPoints).some(n=>n.split('.')[0]===k&&pointFits(n,query))||(!/^\d/.test(query)&&atlasFits(obj[k].title+' '+obj[k].hint,query)));
+ }
+ if(/^\d[.\d]*$/.test(query)){
+  const exact=(mode==='markings'?'m':'')+query;
+  if(keys.includes(exact))return [exact];
+  if(mode==='signs'&&keys.includes(former[query]))return [former[query]];
+  return keys.filter(k=>obj[k].code.startsWith(query.replace(/\.$/,'')+'.')||!query.includes('.')&&query.length>=3&&obj[k].code.replace(/\./g,'')===query);
+ }
+ const matched=keys.filter(k=>atlasFits([obj[k].title,obj[k].short||'',obj[k].tags].join(' '),query));
+ return matched.sort((a,b)=>Number(norm(obj[b].title)===query)-Number(norm(obj[a].title)===query));
+}
+function pointFits(n,q){return q===n||q===roadNo(n)||!/^\d/.test(q)&&atlasFits(pddPoints[n][0],q)}
+function pointNumber(s){return Object.keys(pddPoints).find(n=>roadNo(n)===s)}
+function atlasDisplay(k){
+ const a=roadObjects[k];
+ return a.short&&!a.mark?a.short:a.title;
+}
+function atlasItem(k){
+ const n=roadObjects[k];
+ return '<button class="atlasRow" data-road="'+k+'">'+signImage(k)+'<span><small>'+symbolName(k)+'</small>'+esc(atlasDisplay(k))+'</span>'+guideIcon('next',16)+'</button>';
+}
+function atlasRuleRow(i,n=''){
+ return '<button class="atlasRow" data-rule="'+i+'" data-point="'+n+'"><b class="atlasNum">'+i+'</b><span><small>ПДД · '+(n?'п. '+n:'раздел '+i)+'</small>'+esc(n?pddPoints[n][0]:pddChapters[i].title)+'</span>'+guideIcon('next',16)+'</button>';
+}
+const marchKeys=['5.18.1','5.18.2','5.19.3','5.19.4','5.19.5','5.19.6','5.43','5.44','1.27','1.28'];
+function releaseInfo(full=false){
+ const stale=calendarDay()>='2027-03-01';
+ return '<details class="atlasDate"'+(full||stale?' open':'')+'><summary>'+(stale?'Проверь новую редакцию ПДД':'Сверка 17.12.2026 · Что изменится')+'</summary><p>ПДД РФ, постановление № 1090, редакция от 28.08.2026. Список составлен по приложениям 1 и 2. Обозначения из ГОСТ Р 52290-2024, у которых нет отдельного номера в этом перечне, собраны в дополнительной группе.</p><p><strong>С 1 марта 2027 года</strong> по постановлению № 1622 вводятся, в частности, знаки 5.18.1–5.18.2, 5.19.3–5.19.6, 5.43–5.44 и разметка 1.27–1.28. В перечень на декабрь они не включены.</p>'+externalAtlas('https://www.consultant.ru/document/cons_doc_LAW_550062/a8feffff32bfaf32a3d0f1e5fc8c661b4360c9a7/','Изменения по постановлению № 1622')+'</details>';
+}
+function matchedPictures(q){
+ const box=$('#matchSymbols');
+ box.hidden=true;box.innerHTML='';
+ if(tab!==0||!q)return;
+ const t=roadNo(q),rules=/^(?:пдд|пункт|п\.|раздел)/.test(q),digital=/^[\d.]+$/.test(t);
+ let html='',hits=0;
+ if(rules){
+  const n=pointNumber(t),idx=atlasFind('rules',q);
+  if(n){html=atlasRuleRow(n.split('.')[0],n);hits=1}
+  else if(idx.length){html=idx.length>2?'<button data-indexpage="rules" data-term="'+esc(t)+'">ПДД · Найдено разделов '+idx.length+guideIcon('next',18)+'</button>':idx.map(i=>atlasRuleRow(i)).join('');hits=idx.length}
+ }else if((digital&&t.includes('.'))||(t.length>=3&&!digital)||(/^\d{3,4}$/.test(t)&&!['736','264'].includes(t))){
+  let found=visualNumbers(q);
+  if(!found.length&&(!digital||!t.includes('.')||former[t]||t.split('.').length>=3)){
+   const modes=/^разметка/.test(q)?['markings']:/^(знак|табличка)/.test(q)?['signs']:['signs','markings'];
+   for(const mode of modes){
+    const keys=atlasFind(mode,t);
+    if(keys.length>3||found.length+keys.length>4){
+     html+='<button data-indexpage="'+mode+'" data-term="'+esc(t)+'">'+signImage(keys[0])+'<span><small>'+atlasModes[mode]+' · '+keys.length+'</small>Открыть подборку</span>'+guideIcon('next',18)+'</button>';
+     hits+=keys.length;
+    }else found=found.concat(keys);
+   }
+  }
+  if(former[t]&&found.length)html+='<p class="atlasTip">Прежний номер '+t+' · см. '+former[t]+'</p>';
+  hits+=found.length;
+  html+=found.map(atlasItem).join('');
+  if(!found.length&&!hits&&marchKeys.includes(t))html=releaseInfo(true);
+  if(!html&&digital&&pointNumber(t)&&!own(urls,t)&&!/^12\.|^ст|^знак|^разметка/.test(q)){html=atlasRuleRow(t.split('.')[0],pointNumber(t));hits=1}
+ }
+ if(!html)return;
+ if(visualNumbers(q).length&&+$('#total').textContent)html+='<p class="atlasSearchNotice">Карточки по теме. Для выбора статьи проверь участника и обстоятельства.</p>';
+ box.innerHTML=html;box.hidden=false;
+ const num=$('#total');num.textContent=String(+num.textContent+(hits||1));
+}
+function externalAtlas(url,label){return '<a class="modalLink" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+icon('link',16)+'</a>'}
+const atlasTabs=()=>'<div class="guideTabs">'+Object.entries(atlasModes).map(([m,t])=>'<button data-indexpage="'+m+'" aria-pressed="'+(atlasState.mode===m)+'">'+t+'</button>').join('')+'</div>';
+function guideIndex(mode,term='',restore=false){
+ if(!restore){atlasTrail=[];Object.assign(atlasState,{mode,term,group:''})}
+ const isRule=mode==='rules',isMark=mode==='markings',groups=isMark?['','Горизонтальная','Вертикальная']:atlasGroups;
+ let h=atlasTabs();
  if(mode==='topics'){
-  h+='<div class="topicGrid">'+guideTopics.map(t=>'<button data-browse="'+t.id+'">'+guideIcon(t.id,24)+'<span>'+(t.id==='aid'?'Отказ от медосвиде&shy;тельство&shy;вания':esc(t.name))+'</span></button>').join('')+'</div>';
- }else if(mode==='markings'){
-  h+='<p class="guideHint">Выбери разметку, чтобы перейти к связанным карточкам.</p><div class="markGrid">';
-  h+=Object.keys(markings).map(k=>'<button data-road="'+k+'">'+signImage(k)+'<span><small>'+markings[k].code+'</small>'+esc(markings[k].short)+'</span></button>').join('')+'</div>';
+  h+='<div class="topicGrid">'+guideTopics.map(t=>'<button data-browse="'+t.id+'">'+guideIcon(t.id,24)+'<span>'+esc(t.name)+'</span></button>').join('')+'</div>';
+  show('Справочник',h);return;
+ }
+ h+='<div class="atlasBar"><label>'+icon('search',18)+'<input type="search" id="atlasQ" autocomplete="off" aria-label="Поиск в справочнике" placeholder="'+(isRule?'Пункт или тема, например 24.6':isMark?'Номер или название, например 1.11':'Номер или название, например 4.5.2')+'" value="'+esc(atlasState.term)+'"></label>';
+ if(!isRule)h+='<div class="atlasControls"><select id="atlasFilter" aria-label="Группа">'+groups.map((name,i)=>'<option value="'+(i||'')+'" '+(String(i)===atlasState.group?'selected':'')+'>'+(i?i+' · '+name:'Все группы ПДД')+'</option>').join('')+(isMark?'':'<option value="std" '+(atlasState.group==='std'?'selected':'')+'>ГОСТ · дополнительно</option>')+'</select><button data-view-mode="1" id="atlasView"></button></div>';
+ h+='</div><div id="atlasResult"></div>'+releaseInfo()+'<a class="atlasCredit" href="./road-credits.txt" target="_blank" rel="noopener">Иллюстрации и лицензия ↗</a>';
+ show('Справочник',h);
+ modal.style.setProperty('--atlasOffset',($('.modalHeader').offsetHeight-1)+'px');
+ $('#atlasQ').oninput=e=>{atlasState.term=e.target.value;atlasRender()};
+ $('#atlasQ').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+ if(!isRule)$('#atlasFilter').onchange=e=>{atlasState.group=e.target.value;atlasRender()};
+ atlasRender();
+}
+function atlasRender(){
+ const {mode,term,group,list}=atlasState,t=roadNo(term),isRule=mode==='rules',isMark=mode==='markings',kinds=atlasKinds[mode];
+ const keys=atlasFind(mode,term,group);
+ const std=mode==='signs'&&(group==='std'||keys.some(k=>kinds[k].gost));
+ let h='<div class="atlasMeta" role="status">'+(isRule?'Разделы ПДД':isMark?'Приложение 2':std?'ПДД и ГОСТ':'Приложение 1')+'<span>'+keys.length+' из '+(mode==='signs'&&!std?312:group==='std'?13:Object.keys(kinds).length)+'</span></div>';
+ if(isRule){
+  const point=pointNumber(t);
+  h+=keys.map(i=>atlasRuleRow(i,point&&point.startsWith(i+'.')?point:'')).join('');
  }else{
-  h+='<p class="guideHint">Нажми на знак, чтобы увидеть его название и связанные карточки.</p>';
-  const labels=['','Предупреждающие','Знаки приоритета','Запрещающие','Предписывающие','Особые предписания','Информационные','','Таблички'];
-  labels.forEach((name,i)=>{
-   const keys=Object.keys(trafficSigns).filter(k=>+k.split('.')[0]===i);
-   if(keys.length)h+='<h3 class="signSection">'+name+'</h3><div class="signGrid">'+keys.map(k=>signButton(k,true)).join('')+'</div>';
+  $('#atlasView').innerHTML=list?icon('grid',16)+' Сетка':'<span aria-hidden="true">☰</span> Список';
+  if(former[t]&&!isMark)h+='<p class="atlasTip">Прежний номер '+t+' · см. '+former[t]+'</p>';
+  if(std)h+='<p class="atlasTip">У помеченных «ГОСТ» обозначений нет отдельного номера в приложении 1 к ПДД на дату сверки.</p>';
+  const labels=isMark?['','Горизонтальная','Вертикальная']:atlasGroups;
+  const rows=list||!!t||std;
+  $('#atlasView').hidden=!!t||std;
+  labels.forEach((s,i)=>{
+   const part=keys.filter(k=>kinds[k].code.startsWith(i+'.'));
+   if(!part.length)return;
+   h+='<h3 class="atlasHead">'+i+' · '+s+'<small>'+part.length+'</small></h3>';
+   h+=rows?part.map(atlasItem).join(''):'<div class="signGrid">'+part.map(k=>signButton(k,true)).join('')+'</div>';
   });
  }
- show('Поиск по картинке',h);
+ if(mode==='signs'&&!group&&!t)h+='<button class="modalLink" data-gost="1">Ещё 13 обозначений ГОСТ '+guideIcon('next',16)+'</button>';
+ if(!keys.length)h+=marchKeys.includes(t)?'<p class="atlasTip">Этот номер предусмотрен изменениями с 01.03.2027.</p>':'<p class="atlasTip">В этом разделе совпадений нет.</p><button class="modalLink" data-indexpage="'+mode+'">Сбросить фильтры</button>';
+ $('#atlasResult').innerHTML=h;modal.scrollTop=0;
 }
+function pushAtlas(){
+ if(!modal.open){atlasTrail=[];return}
+ const a=$('#atlasPage'),index=$('#atlasResult');
+ if(a)atlasTrail.push({page:a.dataset.page,point:a.dataset.at,top:modal.scrollTop});
+ else if(index)atlasTrail=[{page:'index',top:modal.scrollTop}];
+ else if($('#details .localMark')&&localContext)atlasTrail=[{page:'local',ctx:localContext,top:modal.scrollTop}];
+ else atlasTrail=[];
+ if(atlasTrail.length>32)atlasTrail.splice(1,1);
+}
+function atlasBack(mode){
+ const prev=atlasTrail[atlasTrail.length-1];
+ if(!prev)return '<div class="atlasBack"><button class="backToSigns" data-signback="1">‹ '+(mode==='rules'?'Все разделы':mode==='markings'?'Вся разметка':'Все знаки')+'</button><button data-indexpage="'+(mode==='rules'?'signs':'rules')+'">'+icon('book',16)+' '+(mode==='rules'?'Знаки':'ПДД')+'</button></div>';
+ const label=prev?(prev.page==='local'?'К статье':prev.page==='index'?'К списку':'Назад'):mode==='rules'?'Все разделы':mode==='markings'?'Вся разметка':'Все знаки';
+ return '<div class="atlasBack"><button class="backToSigns" data-signback="1">‹ '+label+'</button><button data-indexpage="'+mode+'">'+icon('grid',15)+' '+atlasModes[mode]+'</button></div>';
+}
+function backToSigns(){
+ const prev=atlasTrail.pop();
+ if(!prev){guideIndex($('#atlasPage').dataset.page.startsWith('r')?'rules':$('#atlasPage').dataset.page.startsWith('m')?'markings':'signs');return}
+ if(prev.page==='local')localPanel(prev.ctx.key,prev.ctx.title);
+ else if(prev.page==='index')guideIndex(atlasState.mode,'',true);
+ else if(prev.page.startsWith('r'))openRule(prev.page.slice(1),prev.point,true);
+ else openSign(prev.page,true);
+ modal.scrollTop=prev.top;
+}
+function atlasPics(keys,label='Сравнить по рисунку'){
+ return keys.length?'<h3 class="atlasHead">'+label+'</h3><div class="measureSigns atlasPics">'+keys.map(k=>signButton(k,true)).join('')+'</div>':'';
+}
+function openRule(i,point='',restore=false){
+ if(!own(pddChapters,i))return;
+ if(!restore)pushAtlas();
+ const r=pddChapters[i],points=Object.keys(pddPoints).filter(n=>n.startsWith(i+'.'));
+ let h='<div id="atlasPage" data-page="r'+i+'" data-at="'+point+'">'+atlasBack('rules')+'<h3 class="atlasTitle">'+esc(r.title)+'</h3><p class="atlasText">'+esc(r.hint)+'</p>';
+ if(point)h+=externalAtlas(r.url+'#'+pddPoints[point][1],'Пункт '+point+' · '+pddPoints[point][0]);
+ h+=atlasPics(r.images,'Знаки и разметка')+'<h3 class="atlasHead">Пункты раздела</h3><p class="tiny">Краткий указатель. Нажми на пункт, чтобы открыть текст в КонсультантПлюс через интернет.</p>';
+ h+=points.map(n=>'<a class="atlasPoint '+(n===point?'active':'')+'" target="_blank" rel="noopener noreferrer" href="'+r.url+'#'+pddPoints[n][1]+'"><b>'+n+'</b><span>'+esc(pddPoints[n][0])+'</span>'+icon('link',15)+'</a>').join('');
+ show('ПДД · раздел '+i,h+externalAtlas(r.url,'Раздел целиком')+releaseInfo()+'</div>');
+}
+function openSign(n,restore=false){
+ if(!own(roadObjects,n))return;
+ if(!restore)pushAtlas();
+ const s=roadObjects[n],group=+s.code[0],vert=s.mark&&group===2;
+ const tag=s.gost?'ГОСТ Р 52290-2024':s.mark?(vert?'Вертикальная':'Горизонтальная')+' разметка':atlasGroups[group];
+ const entries=rows.concat(proc).filter(r=>!r.hidden&&picturesFor(r).includes(n));
+ let h='<div id="atlasPage" data-page="'+n+'" data-at="">'+atlasBack(s.mark?'markings':'signs')+'<div class="atlasHero">'+signImage(n)+'<div><small>'+tag+'</small><h3>'+esc(atlasDisplay(n))+'</h3></div></div>';
+ h+='<p class="atlasText">'+esc(s.gost?'Обозначение по ГОСТ. На дату сверки в приложении 1 к ПДД у него нет отдельного номера '+s.code+'. Проверь предписание, действующие нормы и фактическую схему организации движения.':s.hint||atlasIntro[group])+'</p>';
+ if(n==='4.5.2')h+='<p class="atlasTip">Ориентир на рисунке — пешеход над велосипедом, без вертикальной черты. В 4.5.4 и 4.5.5 стороны разделены.</p>';
+ if(s.short&&!s.mark&&s.short!==s.title)h+='<details class="atlasDate"><summary>Название в ПДД</summary><p>'+esc(s.title)+'</p></details>';
+ const similar=[...new Set(atlasPairs.filter(a=>a.includes(n)).flat())].filter(k=>k!==n);
+ if(n==='4.5.2')similar.sort((a,b)=>Number(!a.startsWith('4.5.'))-Number(!b.startsWith('4.5.')));
+ if(!similar.length&&!s.mark&&!s.gost)similar.push(...Object.keys(trafficSigns).filter(k=>k!==n&&trafficSigns[k].title===s.title));
+ const pts=chapterRefs[n]||[];
+ if(pts.length)h+='<div class="atlasLinks">'+pts.map(p=>'<button data-rule="'+p.split('.')[0]+'" data-point="'+p+'">ПДД '+p+'</button>').join('')+'</div>';
+ else{
+  const topics=Object.keys(pddChapters).filter(i=>pddChapters[i].images.includes(n));
+  if(topics.length)h+='<div class="atlasLinks">'+topics.map(i=>'<button data-rule="'+i+'">ПДД · раздел '+i+'</button>').join('')+'</div>';
+ }
+ h+=atlasPics(similar);
+ if(entries.length){
+  h+='<h3 class="atlasHead">По теме · '+entries.length+'</h3><p class="tiny">Для выбора статьи проверь участника, его действия, место и исключения.</p>';
+  h+=entries.map(r=>'<button class="openRelated" data-related="'+r.id+'" data-chosen="'+n+'"><span>'+(r.a?esc(r.a+(r.p?' ч. '+r.p:'')):'Оформление')+'</span>'+esc(r.t)+guideIcon('next',16)+'</button>').join('');
+ }
+ if(s.mark&&!vert)h+='<details class="atlasDate"><summary>Если знак и разметка противоречат</summary><p>При противоречии или плохо различимой разметке руководствуются знаками, включая временные. Временная разметка имеет приоритет перед постоянной. Она оранжевая, кроме 1.4, 1.10, 1.17.1, 1.17.2 и 1.26.</p></details>';
+ h+=s.gost?externalAtlas(gostLink,'Росстандарт · ГОСТ Р 52290-2024'):externalAtlas(s.mark?(vert?verticalSource:markingSource):signSources[group],'ПДД · приложение '+(s.mark?'2':'1')+' · '+tag);
+ h+='<p class="tiny">Справочная иллюстрация. Числа и надписи на схемах приведены для примера. Для открытия источника нужен интернет.</p>'+releaseInfo()+'</div>';
+ show(symbolName(n),h);
+}
+function atlasHash(){
+ const m=location.hash.match(/^#(sign|mark|pdd)-(\d+(?:\.\d+){0,3})$/);
+ if(!m)return;
+ if(m[1]==='pdd')openRule(m[2].split('.')[0],pointNumber(m[2])||'');
+ else openSign((m[1]==='mark'?'m':'')+m[2]);
+ if($('#atlasPage'))history.replaceState(null,'',location.pathname+location.search);
+}
+window.addEventListener('DOMContentLoaded',atlasHash);
+window.addEventListener('hashchange',atlasHash);
+
 function localExamples(r){
  const line=(label,keys)=>keys.length?'<div class="localExamples"><span>'+label+'</span><div class="measureSigns">'+keys.map(n=>signButton(n,true)).join('')+'</div></div>':'';
  const signs=cardSigns(r);
  return line(signs[0]==='3.24'?'Пример ограничения':'Знаки по теме',signs)+line('Разметка по теме',cardMarks(r));
-}
-let guideScroll=0,previousArticle=null,localContext=null,previousGrid='signs';
-function openSign(n,fromIndex){
- const s=roadObjects[n];if(!s)return;
- previousArticle=modal.open&&!fromIndex&&document.querySelector('#details .localMark')?localContext:null;
- previousGrid=s.mark?'markings':'signs';
- if(fromIndex||previousArticle)guideScroll=modal.scrollTop;
- const entries=rows.concat(proc).filter(r=>!r.hidden&&picturesFor(r).includes(n));
- const notes={
-  '2.5':'Учитывай место установки знака и другие обстоятельства.',
-  '3.24':'На схеме 60 км/ч — пример ограничения. В карточках указано, на сколько превышена скорость.',
-  '8.24':'Табличка применяется со знаками 3.27–3.30. Условия задержания приведены в разделе «Оформление».',
-  '3.1':'Проверь, куда выехал водитель и было ли на дороге одностороннее движение.',
-  '3.20':'Учитывай исключения из запрета и другие ограничения обгона.',
-  '6.3.1':'Возможность разворота здесь не разрешает поворот налево.',
-  '5.15.1':'Направления стрелок приведены для примера.',
-  '5.15.2':'Направления стрелок приведены для примера.'
- };
- const hint=s.hint||notes[n]||'Для выбора статьи важны обстоятельства нарушения.';
- let h='<div class="signOverview">'+(fromIndex?'<button class="backToSigns" data-signback="yes">‹ '+(s.mark?'Вся разметка':'Все знаки')+'</button>':previousArticle?'<button class="backToSigns" data-signback="yes">‹ К статье</button>':'')+signImage(n)+'<h3>'+esc(s.title)+'</h3>'+
- '<p class="guideHint">'+esc(hint)+'</p></div><h3 class="signSection">Связанные карточки</h3>';
- h+=entries.map(r=>'<button class="openRelated" data-related="'+r.id+'" data-chosen="'+n+'"><span>'+(r.a?esc(r.a+(r.p?' ч. '+r.p:'')):'Оформление')+'</span>'+esc(r.t)+guideIcon('next',16)+'</button>').join('');
- if(!entries.length)h+='<p class="guideHint">В этой редакции нет связанных карточек.</p>';
- h+='<a class="modalLink" href="'+esc(s.mark?markingSource:signSources[n.split('.')[0]])+'">ПДД · КонсультантПлюс '+icon('link',17)+'</a><p class="tiny">Схема для ориентира. Для перехода на сайт нужен интернет.</p>';
- show(symbolName(n),h);
-}
-function backToSigns(){
- if(previousArticle)localPanel(previousArticle.key,previousArticle.title);
- else guideIndex(previousGrid);
- previousArticle=null;
- modal.scrollTop=guideScroll;
 }
 function showTopic(id){
  const t=guideTopics.find(a=>a.id===id);if(!t)return;
@@ -212,8 +358,11 @@ function relatedCard(id,chosen){
 }
 function guideClick(b){
  const d=b.dataset;
- if(d.indexpage){guideIndex(d.indexpage);return true}
- if(d.road){openSign(d.road,!!b.closest('.signGrid,.markGrid'));return true}
+ if(d.indexpage){guideIndex(d.indexpage,d.term||'');return true}
+ if(d.gost){atlasState.group='std';guideIndex('signs','',true);return true}
+ if(d.rule){openRule(d.rule,d.point||'');return true}
+ if(d.viewMode){atlasState.list=!atlasState.list;atlasRender();return true}
+ if(d.road){openSign(d.road);return true}
  if(d.signback){backToSigns();return true}
  if(d.chooseSymbol){query.value=symbolName(d.chooseSymbol);browseTopic='';procFilter='';render();return true}
  if(d.browse){showTopic(d.browse);return true}

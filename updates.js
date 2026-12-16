@@ -64,6 +64,7 @@ function newsPanel(filter,card){
  let h='<div id="updatePanel"><div class="editionBox"><div><b>Выпуск № '+edition.revision+' · '+dmy(edition.issued)+'</b><small>На устройстве · '+dmy(lawDay)+' МСК</small></div>'+icon('book',23)+'</div>';
  if(status)h+='<p class="aged">'+esc(status)+'</p>';
  h+=updateButtons();
+ if(!specific)h+='<div class="atlasRelease"><b>Версия 1.5.0 · сверка 17.12.2026</b><p>Проверены основные санкции 86 карточек. Уточнены исключения для остановки, повторное выявление без диагностической карты и другие условия. В каталоге 312 знаков и табличек, 48 обозначений разметки и 26 разделов ПДД.</p><button class="modalLink" data-road="4.5.2">Открыть знак 4.5.2 '+guideIcon('next',16)+'</button>'+releaseInfo()+'</div>';
  if(specific)h+='<button class="newsTag" data-feed="all">‹ Все изменения</button><h3>'+esc(specific.t)+'</h3>';
  else h+='<h3>История изменений</h3>';
  h+='<div class="newsTabs">'+[['all','Все'],['active','Действуют'],['future','Вступят'],['ended','Архив']].filter(v=>v[0]!=='ended'||relevant.some(e=>phase(e)==='ended')).map(pair=>'<button aria-pressed="'+(pair[0]===updateGroup)+'" data-when="'+pair[0]+'">'+pair[1]+'</button>').join('')+'</div>';

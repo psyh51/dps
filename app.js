@@ -105,6 +105,7 @@ const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/(\d),(?=\d)
 const norms={'ремни':'рем','ремень':'рем','тонир':'тонир','тонировка':'тонир','страховка':'страхов','парковка':'парков','лишение':'лишен','права':'прав','дети':'дет','ребенок':'ребен','пешеход':'пешеход','остановка':'останов','алкоголь':'алкогол','скорость':'скорост','повторно':'повтор','встречка':'встреч','шлем':'шлем','освидетельствование':'освидетельств','отказ':'отказ','задержание':'задержан','обгон':'обгон','пьянка':'опьянен','протокол':'протокол','отстранение':'отстранен'};
 function matches(r,q){
  if(!q)return true;
+ if(/^(?:пдд|пункт|п\.|раздел)/.test(q))return false;
  const bySign=signMatch(r,q);if(bySign!==null)return bySign;
  const keylist=r.num?[r.num]:r.a?[r.a]:r===deadlines?['4.6']:r.keys;
  const part=q.match(/(?:^|\s)ч(?:асть)?\.?\s*(\d+(?:\.\d+)?)/);
@@ -140,7 +141,7 @@ function fine(r){
 }
 function procedure(r){if(sectionFor(r))return procedureCard(r,false);if(r.costs)return duiCard(r);return '<article class="item proc"><div class="prhead">'+heading(r,'h3')+(r.external?'':star(r))+'</div><div class="action">'+r.keys.map(k=>link(k)).join('')+'</div><p>'+esc(r.d)+'</p>'+newNote(r)+(r===deadlines&&tab!==3?repeatButton():'')+'</article>'}
 function render(){
- const q=norm(query.value);$('#clear').hidden=!query.value;
+ const q=/^(пдд|пункт|п\.|раздел)/i.test(query.value.trim())?query.value.trim().toLowerCase().replace(/,/g,'.'):norm(query.value);$('#clear').hidden=!query.value;
  $('#side').hidden=tab!==0;$('.mobile').hidden=tab!==0;
  $('.layout').classList.toggle('wide',tab!==0);$('#whoBox').hidden=tab!==0;
  $('#pageTitle').textContent=tab===0?'Штрафы ГИБДД':tabNames[tab];
@@ -148,7 +149,9 @@ function render(){
  $('#subtitle time').textContent=dmy(edition.issued);
  $('#updates').classList.toggle('aged',!!releaseStatus());
  $('footer').firstChild.nodeValue='База № '+edition.revision+' · '+dmy(edition.issued);
- query.placeholder=['Статья, знак или разметка','Статья или процедура','Поиск в избранном','264.1, отказ, встречка'][tab];
+ const banner=$('#atlasWarning');
+ if(banner)banner.hidden=calendarDay()<'2027-03-01';
+ query.placeholder=['Статья, знак, разметка или ПДД','Статья или процедура','Поиск в избранном','264.1, отказ, встречка'][tab];
  document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',+x.dataset.tab===tab);x.setAttribute('aria-pressed',String(+x.dataset.tab===tab))});
  document.querySelectorAll('[data-group]').forEach(x=>{x.classList.toggle('active',+x.dataset.group===group);x.setAttribute('aria-pressed',String(+x.dataset.group===group))});
  cat.value=group;
@@ -175,6 +178,7 @@ function render(){
  renderTools(q);
  if(tab===0&&(group>=0||who.value)&&/повтор|264\.1/.test(q))helper.innerHTML='<button data-repeat="yes">'+icon('repeat',17)+'Все повторные нарушения и ст. 264.1 УК РФ</button>';
  if(items.length)$('#list').innerHTML=items.map(r=>r.a?fine(r):procedure(r)).join('');
+ else if(!$('#matchSymbols').hidden){$('#list').innerHTML=''}
  else {
  const empty=tab===2&&!saved.size;
  $('#list').innerHTML='<div class="empty">'+icon(empty?'mark':'search',32)+'<h3>'+(empty?'Здесь будут избранные статьи':'Совпадений нет')+'</h3><p>'+(empty?'Нажми на закладку рядом с нужной статьёй. Избранное хранится на этом телефоне.':'Проверь номер статьи или попробуй другое слово.')+'</p><button class="cta" id="reset">'+(empty?'К штрафам':'Сбросить поиск и фильтры')+'</button></div>';

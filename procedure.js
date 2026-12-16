@@ -91,7 +91,7 @@ function renderTools(q){
   helper.innerHTML='<span class="procedureCount" aria-live="polite">'+(q?'Найдено':title?title.name:'Все памятки')+' · '+esc($('#total').textContent)+'</span>'+
    (q||title?'<button data-proctopic="">Все памятки '+icon('x',15)+'</button>':'<button data-indexpage="signs">'+signImage('3.1')+'Знаки</button>');
  }else if(tab===0){
-  helper.innerHTML='<button data-indexpage="signs">'+signImage('3.1')+'Знаки</button><button data-indexpage="markings">'+signImage('m1.3')+'Разметка</button><button data-indexpage="topics">'+icon('grid',15)+'Темы</button><button data-legend="yes" class="legendBtn"><span class="swatches" aria-hidden="true"></span>Цвета</button><button data-notes="true" aria-label="Примечания" title="Примечания">'+icon('info',18)+'<span>Примечания</span></button>';
+  helper.innerHTML='<button data-indexpage="signs">'+signImage('3.1')+'Знаки</button><button data-indexpage="markings">'+signImage('m1.3')+'Разметка</button><button data-indexpage="rules">ПДД</button><button data-indexpage="topics">'+icon('grid',15)+'Темы</button><button data-legend="yes" class="legendBtn"><span class="swatches" aria-hidden="true"></span>Цвета</button><button data-notes="true" aria-label="Примечания" title="Примечания">'+icon('info',18)+'<span>Примечания</span></button>';
   if(browseTopic){
    const t=guideTopics.find(a=>a.id===browseTopic);
    if(t)$('#resultsTitle').textContent=t.name;
